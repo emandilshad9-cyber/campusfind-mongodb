@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFind</title>
+<style>
+:root{--purple:#4b2a7b;--blue:#1b5fa8;--bg:#f3f1f8;--card:#fff;--text:#231f33;--muted:#6d6883;--line:#e6e2f0;--ok:#14804a;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:16px 28px;background:linear-gradient(100deg,var(--purple),var(--blue));color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 10px #4b2a7b33}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--purple);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+header h1{margin:0;font-size:21px;letter-spacing:.3px}header p{margin:1px 0 0;font-size:12px;opacity:.85;letter-spacing:1.5px;text-transform:uppercase}
+header .tag{color:#fff;border-color:#ffffff88}header button.g{color:#fff;border-color:#ffffff88;background:#ffffff1a}
+nav{display:flex;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;background:none;padding:9px 16px;font-size:14px;color:var(--muted);cursor:pointer;border-radius:99px}
+nav button:hover{background:var(--bg)}nav button.on{background:var(--purple);color:#fff;font-weight:600}
+main{padding:22px 28px 50px;max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px #4b2a7b0f}.grid .card{margin:0;border-top:4px solid var(--blue)}.grid .card:nth-child(odd){border-top-color:var(--purple)}
+.n{font-size:30px;font-weight:800;color:var(--purple)}.l,.note{color:var(--muted);font-size:13px}h2{font-size:16px;margin:22px 0 10px;color:var(--purple)}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}.bar .t{width:130px}.bar i{display:block;height:14px;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:99px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#f7f5fc;color:var(--purple);font-weight:600}tr:hover td{background:#faf9fd}
+.wrap{overflow-x:auto}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+input,select{padding:10px 12px;font-size:14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}input:focus,select:focus{outline:2px solid #1b5fa855;border-color:var(--blue)}
+button.a{padding:10px 16px;font-size:14px;background:linear-gradient(100deg,var(--purple),var(--blue));color:#fff;border:0;border-radius:10px;cursor:pointer;font-weight:600}button.a:hover{filter:brightness(1.1)}
+button.g{background:none;color:var(--bad);border:1px solid var(--line)}
+.msg{margin:12px 0;padding:11px 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tag{padding:3px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line);background:#fff0}td .tag{background:#f1ecfa;color:var(--purple);border-color:#e1d8f3}
+.hide{display:none}.claim{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+#auth{max-width:420px;margin:48px auto;padding:0 0 18px;overflow:hidden}#auth>*:not(.hero){margin-left:22px;margin-right:22px}#auth input{width:calc(100% - 44px);margin-bottom:10px;display:block}
+.hero{background:linear-gradient(120deg,var(--purple),var(--blue));color:#fff;padding:26px 22px;margin-bottom:6px}.hero b{display:block;font-size:22px;margin-bottom:6px}.hero span{font-size:14px;opacity:.9}
+#auth h2{margin-top:16px}
+</style></head><body>
+<header><div class="brand"><span class="logo">CF</span><div><h1>CampusFind</h1><p>Campus Lost &amp; Found</p></div></div><div id="who"></div></header>
+<div id="auth" class="card hide"><div class="hero"><b>Welcome to CampusFind</b><span>Lost something on campus? Found something? Help it find its way home.</span></div><h2 id="atitle">Log in</h2><div id="reg" class="hide"><input id="an" placeholder="Full name"><input id="ar" placeholder="Registration no (e.g. FA23-BCS-011)"></div>
+<input id="ae" placeholder="Email"><input id="ap" type="password" placeholder="Password"><button class="a" onclick="auth()">Continue</button>
+<p class="note"><a href="#" onclick="flip();return false" id="aflip">New here? Create an account</a></p><div id="amsg"></div></div>
+<div id="app" class="hide"><nav id="tabs"></nav><main>
+<section id="dash"></section>
+<section id="items" class="hide">
+ <div class="row"><button class="a" onclick="pick('lost')">I lost something</button><button class="a" onclick="pick('found')">I found something</button></div>
+ <div id="plost" class="hide"><p class="note">Search the items that people have found. If one is yours, click "This is mine" and write your evidence.</p>
+ <div class="row"><input id="q" placeholder="Name (e.g. wallet)"><input id="qc" placeholder="Category"><input id="ql" placeholder="Location"><input id="qco" placeholder="Color"><input id="qb" placeholder="Brand"><button class="a" onclick="loadItems()">Search</button></div>
+ <div class="wrap"><table id="itbl"></table></div><div id="imsg"></div></div>
+ <div id="pfound" class="hide"><p class="note">Tell us what you found. The admin checks your report before it becomes public.</p>
+ <div class="row"><input id="rn" placeholder="What did you find?"><input id="rc" placeholder="Category"><input id="rl" placeholder="Where did you find it?"><input id="rco" placeholder="Color"><input id="rb" placeholder="Brand (optional)"><button class="a" onclick="report()">Report</button></div>
+ <div id="rmsg"></div><h2>My reports</h2><div class="wrap"><table id="mtbl"></table></div></div>
+</section>
+<section id="admin" class="hide"><h2>Reports waiting for approval</h2><div id="arep"></div><h2>Claims to review (compare the proofs, then approve one)</h2><div id="acl"></div><div id="cmsg"></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d=x=>x?new Date(x).toLocaleDateString():'',api=(u,b)=>fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:undefined).then(r=>r.json());
+let me=null,isReg=false;const msg=(id,r)=>$(id).innerHTML=`<div class="msg ${r.ok?'ok':'bad'}">${esc(r.message||(r.ok?'Done':'Failed'))}</div>`;
+function flip(){isReg=!isReg;$('reg').classList.toggle('hide',!isReg);$('atitle').textContent=isReg?'Create account':'Log in';$('aflip').textContent=isReg?'Have an account? Log in':'New here? Create an account'}
+async function auth(){const r=await api(isReg?'/api/register':'/api/login',{name:$('an').value,regNo:$('ar').value,email:$('ae').value,password:$('ap').value});r.ok?init():msg('amsg',r)}
+async function logout(){await api('/api/logout',{});init()}
+async function init(){me=(await api('/api/me')).user;$('auth').classList.toggle('hide',!!me);$('app').classList.toggle('hide',!me);
+ $('who').innerHTML=me?`${esc(me.name)} <span class="tag">${esc(me.role)}</span> <button class="a g" onclick="logout()">Log out</button>`:'';
+ if(!me)return;const t=[['dash','Dashboard'],['items','Items'],...(me.role==='admin'?[['admin','Admin']]:[])];
+ $('tabs').innerHTML=t.map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join('');$('tabs').onclick=e=>e.target.dataset.t&&show(e.target.dataset.t);show('dash')}
+function show(t){['dash','items','admin'].forEach(x=>$(x).classList.toggle('hide',x!==t));[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ ({dash:loadDash,items:()=>pick('lost'),admin:loadAdmin})[t]()}
+const bars=r=>{const m=Math.max(1,...r.map(x=>x.n));return r.map(x=>`<div class="bar"><span class="t">${esc(x._id)}</span><i style="width:${x.n/m*260}px"></i> ${x.n}</div>`).join('')};
+async function loadDash(){const s=await api('/api/stats');$('dash').innerHTML=`<div class="grid"><div class="card"><div class="n">${s.total}</div><div class="l">Public items</div></div><div class="card"><div class="n">${s.lost}</div><div class="l">Lost</div></div><div class="card"><div class="n">${s.found}</div><div class="l">Found</div></div><div class="card"><div class="n">${s.recoveryPercent}%</div><div class="l">Returned to owners (${s.returned})</div></div></div><h2>Most frequently lost categories</h2>${bars(s.byCategory)}<h2>Locations with the most lost items</h2>${bars(s.byLocation)}`}
+function pick(w){$('plost').classList.toggle('hide',w!=='lost');$('pfound').classList.toggle('hide',w!=='found');w==='lost'?loadItems():loadMine()}
+async function loadItems(){const p=new URLSearchParams({q:$('q').value,category:$('qc').value,location:$('ql').value,color:$('qco').value,brand:$('qb').value,type:'found'}),r=await api('/api/items?'+p);
+ $('itbl').innerHTML='<tr><th>Name</th><th>Category</th><th>Location</th><th>Color</th><th>Brand</th><th>Status</th><th>Found on</th><th></th></tr>'+r.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${esc(x.location)}</td><td>${esc(x.attributes?.color)}</td><td>${esc(x.attributes?.brand)}</td><td><span class="tag">${esc(x.status)}</span></td><td>${d(x.reportedAt)}</td><td>${x.status==='returned'?'':`<button class="a" onclick="claim('${x._id}')">This is mine</button>`}</td></tr>`).join('')}
+async function claim(id){const proof=prompt('How do you know this is yours? Write your evidence (e.g. phone password, wallpaper, what is inside, a mark on it)');if(!proof)return;const r=await api('/api/claim',{itemId:id,proof});msg('imsg',r);loadItems()}
+async function report(){const r=await api('/api/report',{type:'found',name:$('rn').value,category:$('rc').value,location:$('rl').value,color:$('rco').value,brand:$('rb').value});msg('rmsg',r);loadMine()}
+async function loadMine(){const r=await api('/api/mine');$('mtbl').innerHTML='<tr><th>Name</th><th>Type</th><th>Admin approval</th><th>Status</th></tr>'+r.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td><span class="tag">${esc(x.approval||'approved')}</span></td><td>${esc(x.status)}</td></tr>`).join('')}
+async function loadAdmin(){const [a,c]=await Promise.all([api('/api/admin/reports'),api('/api/admin/claims')]);
+ $('arep').innerHTML=a.length?a.map(x=>`<div class="card claim"><span><b>${esc(x.name)}</b> (${esc(x.type)}, ${esc(x.category)}, ${esc(x.location)}) reported by ${esc(x.by)}</span><span><button class="a" onclick="decide('${x._id}','approve')">Approve</button> <button class="a g" onclick="decide('${x._id}','reject')">Reject</button></span></div>`).join(''):'<p class="note">No reports waiting.</p>';
+ $('acl').innerHTML=c.length?c.map(x=>`<div class="card"><b>${esc(x.name)}</b> <span class="note">${x.claims.length} claim(s)</span>${x.claims.map(k=>`<div class="claim"><span><b>${esc(k.who)}</b> (${esc(k.regNo)}) says: ${esc(k.proof)} <span class="note">${k.status==='pending'?'':'['+esc(k.status)+']'}</span></span>${k.status==='pending'?`<button class="a" onclick="approve('${x._id}','${k.claimantId}')">Give item to this person</button>`:''}</div>`).join('')}</div>`).join(''):'<p class="note">No claims to review.</p>'}
+async function decide(itemId,decision){const r=await api('/api/admin/report',{itemId,decision});msg('cmsg',r);loadAdmin()}
+async function approve(itemId,claimantId){const r=await api('/api/admin/approve',{itemId,claimantId});msg('cmsg',r.ok?{ok:true,message:'Item given to the chosen claimant. Other claims rejected.'}:r);loadAdmin()}
+init();
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "campusfind-app",
+  "version": "1.0.0",
+  "description": "CampusFind frontend: dashboard, items, claims and database usage",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "mongodb": "^6.10.0" }
+}
